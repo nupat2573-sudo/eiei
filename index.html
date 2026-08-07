@@ -1,0 +1,868 @@
+Content is user-generated and unverified.
+
+
+2
+Learn how to customize
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Bread — เบเกอรี่แมวลายเนย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF8F3;
+    --card:#FFFFFF;
+    --ink:#2A211C;
+    --ink-soft:#5C5048;
+    --line:#E4DCD0;
+    --plum:#7A3B4E;
+    --plum-dark:#5E2C3C;
+    --crust:#B98552;
+    --crust-light:#EFDFC8;
+    --success:#4B7A5A;
+    --radius:2px;
+    --shadow: 0 1px 2px rgba(42,33,28,0.04), 0 8px 24px rgba(42,33,28,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Manrope','Noto Sans Thai',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Fraunces','Noto Sans Thai',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--plum);
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  img,svg{display:block;}
+  ::selection{background:var(--crust-light);}
+
+  /* ---------- layout shells ---------- */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,248,243,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:1120px;margin:0 auto;padding:16px 28px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:34px;height:34px;flex:none;}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:20px;letter-spacing:-0.01em;}
+  .brand-name em{font-style:italic;color:var(--plum);}
+  .nav-links{display:flex;align-items:center;gap:6px;}
+  .nav-links button{
+    background:none;border:none;padding:9px 14px;border-radius:999px;
+    font-size:14px;font-weight:600;color:var(--ink-soft);
+    transition:background .15s, color .15s;
+  }
+  .nav-links button.active,.nav-links button:hover{background:#F1E9DC;color:var(--ink);}
+  .nav-actions{display:flex;align-items:center;gap:10px;}
+  .icon-btn{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);
+  }
+  .icon-btn:hover{border-color:var(--plum);}
+  .badge{
+    position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;
+    background:var(--plum);color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .pill-btn{
+    background:var(--ink);color:var(--ivory);border:none;padding:10px 18px;border-radius:999px;
+    font-size:13.5px;font-weight:700;letter-spacing:0.01em;
+  }
+  .pill-btn.outline{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+  .pill-btn.plum{background:var(--plum);}
+  .pill-btn:hover{opacity:.88;}
+  .pill-btn:disabled{opacity:.4;cursor:not-allowed;}
+  .mobile-toggle{display:none;background:none;border:none;padding:6px;}
+
+  main{min-height:60vh;}
+  footer.site{border-top:1px solid var(--line);margin-top:80px;padding:48px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;}
+  .footer-grid h4{font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;color:var(--ink-soft);}
+  .footer-grid p, .footer-grid a{font-size:14px;color:var(--ink-soft);line-height:1.9;}
+  .footer-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12.5px;color:#9C8F82;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 56px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+  .hero h1{font-size:52px;line-height:1.08;margin:14px 0 20px;}
+  .hero h1 i{font-style:italic;color:var(--plum);}
+  .hero p.lead{font-size:17px;line-height:1.7;color:var(--ink-soft);max-width:46ch;margin-bottom:28px;}
+  .hero-ctas{display:flex;gap:12px;align-items:center;}
+  .hero-art{
+    aspect-ratio:1/1;border-radius:4px;background:linear-gradient(155deg,#F3E7D6,#EAD9C2);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    border:1px solid var(--line);
+  }
+  .hero-art svg{width:62%;height:62%;}
+  .stamp{
+    position:absolute;bottom:-18px;left:-18px;width:96px;height:96px;
+    background:var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:var(--ivory);transform:rotate(-8deg);box-shadow:var(--shadow);
+  }
+  .stamp svg{width:44px;height:44px;}
+
+  .marquee-strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:14px 0;overflow:hidden;white-space:nowrap;background:#F4EDE0;
+  }
+  .marquee-track{display:inline-flex;gap:40px;animation:scroll 26s linear infinite;}
+  .marquee-track span{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:40px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- section headers ---------- */
+  .section{padding:64px 0;}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;gap:20px;}
+  .section-head h2{font-size:32px;}
+
+  /* ---------- category chips ---------- */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+  .chip{
+    padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    font-size:13.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;
+  }
+  .chip.active{background:var(--ink);color:var(--ivory);border-color:var(--ink);}
+  .chip:hover{border-color:var(--plum);}
+
+  /* ---------- product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;
+    display:flex;flex-direction:column;transition:box-shadow .2s, transform .2s;
+  }
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+  .card-art{
+    aspect-ratio:4/3;background:linear-gradient(155deg,var(--crust-light),#F7EFE1);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .card-art svg{width:42%;height:42%;opacity:.85;}
+  .card-tag{position:absolute;top:10px;left:10px;background:var(--ivory);border:1px solid var(--line);padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;color:var(--ink-soft);}
+  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .card-body h3{font-size:17px;font-weight:600;}
+  .card-body p{font-size:13px;color:var(--ink-soft);line-height:1.6;margin:0;min-height:38px;}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+  .price{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--plum-dark);}
+  .add-btn{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--ivory);
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;
+  }
+  .add-btn:hover{background:var(--plum);border-color:var(--plum);}
+
+  /* ---------- about / signature ---------- */
+  .about{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;}
+  .divider-row{display:flex;align-items:center;gap:14px;margin:22px 0;}
+  .divider-row .line{flex:1;height:1px;background:var(--line);}
+  .paw{width:16px;height:16px;color:var(--plum);flex:none;}
+
+  /* ---------- forms ---------- */
+  .auth-shell{max-width:440px;margin:64px auto;padding:40px 36px;background:var(--card);border:1px solid var(--line);border-radius:3px;}
+  .auth-tabs{display:flex;gap:4px;background:#F1E9DC;padding:4px;border-radius:999px;margin-bottom:28px;}
+  .auth-tabs button{flex:1;border:none;background:none;padding:9px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--ink-soft);}
+  .auth-tabs button.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:2px;background:var(--ivory);
+    font-family:inherit;font-size:14.5px;color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--plum);outline-offset:1px;border-color:var(--plum);}
+  .form-error{background:#FBEAEA;border:1px solid #E7B9B9;color:#963434;font-size:13px;padding:10px 13px;border-radius:2px;margin-bottom:16px;}
+  .form-note{background:#EFF4EE;border:1px solid #C7DBC3;color:var(--success);font-size:13px;padding:10px 13px;border-radius:2px;margin-bottom:16px;}
+  .full-btn{width:100%;padding:12px;border-radius:999px;}
+
+  /* ---------- cart / order summary ---------- */
+  .layout-2col{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start;}
+  .cart-line{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center;}
+  .cart-thumb{width:58px;height:58px;border-radius:3px;background:linear-gradient(155deg,var(--crust-light),#F7EFE1);flex:none;display:flex;align-items:center;justify-content:center;}
+  .cart-thumb svg{width:52%;height:52%;}
+  .cart-info{flex:1;}
+  .cart-info h4{font-size:15px;font-weight:600;margin-bottom:2px;}
+  .cart-info span{font-size:12.5px;color:var(--ink-soft);}
+  .qty-ctrl{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;}
+  .qty-ctrl button{width:28px;height:28px;background:none;border:none;font-size:15px;font-weight:700;color:var(--ink-soft);}
+  .qty-ctrl button:hover{color:var(--plum);}
+  .qty-ctrl span{width:24px;text-align:center;font-size:13.5px;font-weight:700;}
+  .cart-price{width:80px;text-align:right;font-family:'Fraunces',serif;font-weight:600;}
+  .remove-x{background:none;border:none;color:#B08E76;font-size:16px;margin-left:6px;}
+  .summary-box{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:24px;position:sticky;top:96px;}
+  .summary-row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;color:var(--ink-soft);}
+  .summary-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:16px;font-weight:700;color:var(--ink);}
+  .empty-state{text-align:center;padding:64px 20px;color:var(--ink-soft);}
+  .empty-state svg{width:64px;height:64px;margin:0 auto 16px;opacity:.5;}
+
+  /* ---------- shipping ---------- */
+  .radio-card{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:3px;padding:14px 16px;margin-bottom:10px;cursor:pointer;}
+  .radio-card.selected{border-color:var(--plum);background:#FBF3F0;}
+  .radio-card input{margin-top:3px;}
+  .radio-card .rt{font-weight:700;font-size:14px;}
+  .radio-card .rs{font-size:12.5px;color:var(--ink-soft);}
+  .radio-card .rp{margin-left:auto;font-family:'Fraunces',serif;font-weight:600;}
+
+  .steps{display:flex;align-items:center;gap:8px;margin-bottom:36px;font-size:12.5px;font-weight:700;color:#B7A99A;}
+  .steps .on{color:var(--plum);}
+  .steps .sep{width:20px;height:1px;background:var(--line);}
+
+  .confirm-box{max-width:520px;margin:60px auto;text-align:center;padding:44px 32px;background:var(--card);border:1px solid var(--line);border-radius:3px;}
+  .confirm-mark{width:64px;height:64px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+  .confirm-mark svg{width:30px;height:30px;}
+  .order-id{font-family:'Fraunces',serif;font-size:22px;color:var(--plum-dark);margin:10px 0 22px;}
+
+  .account-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;}
+  .order-card{border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin-bottom:14px;}
+  .order-card .oh{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:10px;}
+  .status-pill{padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#EFF4EE;color:var(--success);}
+
+  @media(max-width:860px){
+    .nav-links{display:none;}
+    .mobile-toggle{display:block;}
+    .hero-grid,.about,.layout-2col,.account-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;gap:24px;}
+    .hero-art{order:-1;}
+  }
+  @media(max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .wrap{padding:0 18px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE (icons) ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-cat-loaf" viewBox="0 0 100 100">
+      <path d="M20 55 Q20 30 50 30 Q80 30 80 55 L80 75 Q80 82 73 82 L27 82 Q20 82 20 75 Z" fill="none" stroke="currentColor" stroke-width="3.2"/>
+      <path d="M30 32 L26 16 L40 27 Z" fill="currentColor"/>
+      <path d="M70 32 L74 16 L60 27 Z" fill="currentColor"/>
+      <circle cx="40" cy="52" r="2.6" fill="currentColor"/>
+      <circle cx="60" cy="52" r="2.6" fill="currentColor"/>
+      <path d="M46 60 Q50 64 54 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-paw" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="66" rx="26" ry="21" fill="currentColor"/>
+      <circle cx="20" cy="38" r="12" fill="currentColor"/>
+      <circle cx="45" cy="22" r="12" fill="currentColor"/>
+      <circle cx="72" cy="24" r="12" fill="currentColor"/>
+      <circle cx="90" cy="45" r="11" fill="currentColor" transform="translate(-8,0)"/>
+    </symbol>
+    <symbol id="i-croissant" viewBox="0 0 100 100">
+      <path d="M15 60 Q25 20 55 20 Q80 20 88 45 Q70 38 60 50 Q75 50 78 65 Q60 58 52 68 Q64 70 65 82 Q45 78 38 65 Q22 70 15 60 Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-cookie" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="3.2"/>
+      <circle cx="38" cy="42" r="4" fill="currentColor"/>
+      <circle cx="60" cy="38" r="4" fill="currentColor"/>
+      <circle cx="62" cy="60" r="4" fill="currentColor"/>
+      <circle cx="42" cy="63" r="4" fill="currentColor"/>
+      <circle cx="52" cy="50" r="4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 100 100">
+      <path d="M28 35 L72 35 L68 85 L32 85 Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M38 35 Q38 18 50 18 Q62 18 62 35" fill="none" stroke="currentColor" stroke-width="3.2"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 100 100">
+      <path d="M20 52 L42 74 L82 28" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 100 100">
+      <line x1="15" y1="30" x2="85" y2="30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <line x1="15" y1="50" x2="85" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <line x1="15" y1="70" x2="85" y2="70" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-empty-bag" viewBox="0 0 100 100">
+      <path d="M28 35 L72 35 L68 85 L32 85 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M38 35 Q38 18 50 18 Q62 18 62 35" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <line x1="42" y1="55" x2="58" y2="70" stroke="currentColor" stroke-width="2.6"/>
+      <line x1="58" y1="55" x2="42" y2="70" stroke="currentColor" stroke-width="2.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="app"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const PRODUCTS = [
+  {id:'p1', cat:'loaf', name:'มิลค์โลฟหน้าแมว', desc:'ขนมปังนมนุ่ม สลักลายหน้าแมวเหมียวบนหน้าขนมปัง', price:145, icon:'i-cat-loaf'},
+  {id:'p2', cat:'loaf', name:'โฮลวีตโลฟ อบเช้า', desc:'แป้งโฮลวีต 100% เนื้อแน่น หอมกลิ่นข้าวสาลี', price:120, icon:'i-cat-loaf'},
+  {id:'p3', cat:'loaf', name:'ชาบัตต้าเนยสด', desc:'เปลือกกรอบ เนื้อในโปร่ง อบด้วยเนยสดแท้', price:130, icon:'i-cat-loaf'},
+  {id:'p4', cat:'catbun', name:'คัตบันหน้าเนย', desc:'ขนมปังทรงหน้าแมว ไส้เนยสด นุ่มละมุน', price:59, icon:'i-cat-loaf'},
+  {id:'p5', cat:'catbun', name:'คัตบันไส้คัสตาร์ด', desc:'ปั้นเป็นรูปแมวหลับตา สอดไส้คัสตาร์ดโฮมเมด', price:65, icon:'i-cat-loaf'},
+  {id:'p6', cat:'catbun', name:'คัตบันชาเขียวถั่วแดง', desc:'แป้งชาเขียวเข้ม ไส้ถั่วแดงกวนหวานละมุน', price:69, icon:'i-cat-loaf'},
+  {id:'p7', cat:'pastry', name:'ครัวซองต์เนยฝรั่งเศส', desc:'พับ 27 ชั้น เนยแท้ กรอบนอกนุ่มใน', price:79, icon:'i-croissant'},
+  {id:'p8', cat:'pastry', name:'พาย ครีมชีสแมวเหมียว', desc:'พายกรอบสอดไส้ครีมชีสเปรี้ยวหวาน แต่งลายแมว', price:89, icon:'i-croissant'},
+  {id:'p9', cat:'pastry', name:'เดนิช แอปเปิลอบเชย', desc:'แป้งเดนิชชั้นบาง หน้าแอปเปิลอบเชยหอมกรุ่น', price:85, icon:'i-croissant'},
+  {id:'p10', cat:'cookie', name:'คุกกี้เนยรอยเท้าแมว', desc:'คุกกี้เนยกรอบ ปั๊มลายรอยเท้าแมวน้อย', price:45, icon:'i-cookie'},
+  {id:'p11', cat:'cookie', name:'ช็อกโกแลตชิพคุกกี้', desc:'เนื้อหนึบตรงกลาง กรอบขอบ ช็อกโกแลตชิพเต็มคำ', price:49, icon:'i-cookie'},
+  {id:'p12', cat:'cookie', name:'คุกกี้ข้าวโอ๊ตลูกเกด', desc:'ข้าวโอ๊ตแท้ ลูกเกดหวานฉ่ำ หวานน้อย', price:45, icon:'i-cookie'},
+];
+const CATEGORIES = [
+  {id:'all', label:'ทั้งหมด'},
+  {id:'loaf', label:'ขนมปังโลฟ'},
+  {id:'catbun', label:'คัตบันหน้าแมว'},
+  {id:'pastry', label:'เพสตรี้'},
+  {id:'cookie', label:'คุกกี้'},
+];
+const DELIVERY = [
+  {id:'pickup', name:'รับที่ร้าน', desc:'ร้าน Cat Bread สาขาหลัก · พร้อมรับภายใน 2 ชม.', price:0},
+  {id:'standard', name:'จัดส่งมาตรฐาน', desc:'ถึงภายใน 2-3 วันทำการ', price:45},
+  {id:'express', name:'จัดส่งด่วน', desc:'ถึงภายในวันถัดไป ก่อน 12:00 น.', price:89},
+];
+const money = n => n.toLocaleString('th-TH', {minimumFractionDigits:0}) + ' ฿';
+const fmtDate = iso => new Date(iso).toLocaleDateString('th-TH', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+
+/* ===================== STATE ===================== */
+let S = {
+  view:'home',
+  session:null,          // {username, name}
+  cart:[],               // {id, qty}
+  users:{},              // shared: username -> {password,name,phone,address}
+  orders:[],             // shared: order objects
+  category:'all',
+  authMode:'login',
+  authError:'',
+  checkoutStep:'cart',   // cart -> shipping -> done
+  shipping:{name:'', phone:'', address:'', delivery:'standard'},
+  lastOrder:null,
+  navOpen:false,
+  loaded:false,
+};
+
+/* ===================== STORAGE ===================== */
+async function loadAll(){
+  try{
+    const u = await window.storage.get('catbread_users', true);
+    S.users = u && u.value ? JSON.parse(u.value) : {};
+  }catch(e){ S.users = {}; }
+  try{
+    const o = await window.storage.get('catbread_orders', true);
+    S.orders = o && o.value ? JSON.parse(o.value) : [];
+  }catch(e){ S.orders = []; }
+  try{
+    const sess = await window.storage.get('catbread_session', false);
+    S.session = sess && sess.value ? JSON.parse(sess.value) : null;
+  }catch(e){ S.session = null; }
+  try{
+    const c = await window.storage.get('catbread_cart', false);
+    S.cart = c && c.value ? JSON.parse(c.value) : [];
+  }catch(e){ S.cart = []; }
+  S.loaded = true;
+  render();
+}
+async function saveUsers(){ try{ await window.storage.set('catbread_users', JSON.stringify(S.users), true); }catch(e){console.error(e);} }
+async function saveOrders(){ try{ await window.storage.set('catbread_orders', JSON.stringify(S.orders), true); }catch(e){console.error(e);} }
+async function saveSession(){ try{ await window.storage.set('catbread_session', S.session?JSON.stringify(S.session):'', false); }catch(e){console.error(e);} }
+async function saveCart(){ try{ await window.storage.set('catbread_cart', JSON.stringify(S.cart), false); }catch(e){console.error(e);} }
+
+/* ===================== HELPERS ===================== */
+function go(view){ S.view = view; S.navOpen=false; window.scrollTo({top:0,behavior:'instant'}); render(); }
+function cartCount(){ return S.cart.reduce((a,c)=>a+c.qty,0); }
+function cartItems(){ return S.cart.map(c=>({...c, product: PRODUCTS.find(p=>p.id===c.id)})).filter(c=>c.product); }
+function cartSubtotal(){ return cartItems().reduce((a,c)=>a+c.product.price*c.qty,0); }
+function addToCart(id){
+  const line = S.cart.find(c=>c.id===id);
+  if(line) line.qty++; else S.cart.push({id, qty:1});
+  saveCart(); render();
+}
+function changeQty(id, delta){
+  const line = S.cart.find(c=>c.id===id);
+  if(!line) return;
+  line.qty += delta;
+  if(line.qty<=0) S.cart = S.cart.filter(c=>c.id!==id);
+  saveCart(); render();
+}
+function removeLine(id){ S.cart = S.cart.filter(c=>c.id!==id); saveCart(); render(); }
+
+function esc(s){ return (s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ===================== AUTH ===================== */
+async function handleAuthSubmit(e){
+  e.preventDefault();
+  const f = e.target;
+  S.authError = '';
+  if(S.authMode==='register'){
+    const name = f.name.value.trim();
+    const username = f.username.value.trim().toLowerCase();
+    const phone = f.phone.value.trim();
+    const password = f.password.value;
+    if(!name||!username||!password){ S.authError='กรุณากรอกข้อมูลให้ครบถ้วน'; render(); return; }
+    if(S.users[username]){ S.authError='ชื่อผู้ใช้นี้มีสมาชิกแล้ว ลองชื่ออื่น'; render(); return; }
+    S.users[username] = {password, name, phone, address:''};
+    await saveUsers();
+    S.session = {username, name};
+    await saveSession();
+    go('account');
+    return;
+  } else {
+    const username = f.username.value.trim().toLowerCase();
+    const password = f.password.value;
+    const u = S.users[username];
+    if(!u || u.password!==password){ S.authError='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'; render(); return; }
+    S.session = {username, name:u.name};
+    await saveSession();
+    go('account');
+  }
+}
+async function logout(){ S.session=null; await saveSession(); go('home'); }
+
+/* ===================== CHECKOUT ===================== */
+function goCheckout(){
+  if(S.cart.length===0) return;
+  if(S.session){
+    const u = S.users[S.session.username];
+    S.shipping.name = u.name||'';
+    S.shipping.phone = u.phone||'';
+    S.shipping.address = u.address||'';
+  }
+  S.checkoutStep='shipping';
+  go('checkout');
+}
+async function placeOrder(e){
+  e.preventDefault();
+  const f = e.target;
+  S.shipping.name = f.name.value.trim();
+  S.shipping.phone = f.phone.value.trim();
+  S.shipping.address = f.address.value.trim();
+  if(!S.shipping.name || !S.shipping.phone || (S.shipping.delivery!=='pickup' && !S.shipping.address)){
+    S.authError='กรุณากรอกข้อมูลจัดส่งให้ครบถ้วน'; render(); return;
+  }
+  const deliveryInfo = DELIVERY.find(d=>d.id===S.shipping.delivery);
+  const items = cartItems().map(c=>({id:c.id, name:c.product.name, price:c.product.price, qty:c.qty}));
+  const subtotal = cartSubtotal();
+  const total = subtotal + deliveryInfo.price;
+  const order = {
+    id: 'CB' + Date.now().toString().slice(-8),
+    username: S.session ? S.session.username : null,
+    items, subtotal,
+    delivery: deliveryInfo.id, deliveryLabel: deliveryInfo.name, deliveryFee: deliveryInfo.price,
+    total,
+    name: S.shipping.name, phone: S.shipping.phone, address: S.shipping.address,
+    status:'กำลังเตรียม', date: new Date().toISOString(),
+  };
+  S.orders.unshift(order);
+  await saveOrders();
+  if(S.session){
+    S.users[S.session.username].address = S.shipping.address;
+    S.users[S.session.username].phone = S.shipping.phone;
+    await saveUsers();
+  }
+  S.lastOrder = order;
+  S.cart = [];
+  await saveCart();
+  S.checkoutStep='done';
+  S.authError='';
+  go('checkout');
+}
+
+/* ===================== ICONS (inline use) ===================== */
+const use = (id, cls='') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+
+/* ===================== RENDER: SHELL ===================== */
+function render(){
+  const app = document.getElementById('app');
+  if(!S.loaded){ app.innerHTML = '<div style="padding:120px;text-align:center;color:#8a7a6a;font-family:Manrope,sans-serif;">กำลังโหลด Cat Bread…</div>'; return; }
+  app.innerHTML = renderHeader() + '<main>' + renderView() + '</main>' + renderFooter();
+  bindEvents();
+}
+
+function renderHeader(){
+  const links = [
+    ['home','หน้าหลัก'], ['products','สินค้า'],
+    [S.session?'account':'auth', S.session? ('บัญชี · '+S.session.name.split(' ')[0]) : 'สมัคร/เข้าสู่ระบบ'],
+  ];
+  return `
+  <header class="site">
+    <div class="nav">
+      <a href="#" class="brand" data-nav="home">
+        <svg class="brand-mark" style="color:var(--plum)"><use href="#i-cat-loaf"/></svg>
+        <span class="brand-name">Cat <em>Bread</em></span>
+      </a>
+      <nav class="nav-links">
+        ${links.map(([v,l])=>`<button data-nav="${v}" class="${S.view===v?'active':''}">${l}</button>`).join('')}
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn mobile-toggle" data-toggle-nav aria-label="เมนู">${use('i-menu')}</button>
+        <a class="icon-btn" data-nav="checkout" aria-label="ตะกร้าสินค้า">
+          ${use('i-bag')}${cartCount()>0?`<span class="badge">${cartCount()}</span>`:''}
+        </a>
+      </div>
+    </div>
+    ${S.navOpen? `<div class="wrap" style="display:flex;flex-direction:column;gap:4px;padding-bottom:14px;">
+        ${links.map(([v,l])=>`<button data-nav="${v}" class="${S.view===v?'active':''}" style="text-align:left;padding:10px 14px;border-radius:8px;">${l}</button>`).join('')}
+      </div>` : ''}
+  </header>`;
+}
+
+function renderFooter(){
+  return `
+  <footer class="site">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <svg class="brand-mark" style="color:var(--plum);width:28px;height:28px;"><use href="#i-cat-loaf"/></svg>
+            <span class="brand-name" style="font-size:17px;">Cat <em>Bread</em></span>
+          </div>
+          <p style="max-width:34ch;">เบเกอรี่โฮมเมดที่อบทุกชิ้นด้วยความเอาใจใส่ ช้าและใจเย็นแบบแมว แต่หอมกรุ่นทุกเช้า</p>
+        </div>
+        <div>
+          <h4>ร้าน</h4>
+          <p><a data-nav="products" href="#">สินค้าทั้งหมด</a></p>
+          <p><a data-nav="auth" href="#">สมัครสมาชิก</a></p>
+          <p><a data-nav="account" href="#">ประวัติการสั่งซื้อ</a></p>
+        </div>
+        <div>
+          <h4>ติดต่อ</h4>
+          <p>เปิดทุกวัน 07:30–19:00</p>
+          <p>02-114-8825</p>
+          <p>hello@catbread.bakery</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ${new Date().getFullYear()} Cat Bread Bakery</span>
+        <span>อบด้วยมือ · เสิร์ฟด้วยใจ 🐾</span>
+      </div>
+    </div>
+  </footer>`;
+}
+
+/* ===================== RENDER: VIEWS ===================== */
+function renderView(){
+  switch(S.view){
+    case 'home': return viewHome();
+    case 'products': return viewProducts();
+    case 'auth': return viewAuth();
+    case 'account': return viewAccount();
+    case 'checkout': return viewCheckout();
+    default: return viewHome();
+  }
+}
+
+function viewHome(){
+  const featured = PRODUCTS.filter(p=>['p1','p4','p7','p10','p5','p8'].includes(p.id));
+  return `
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">เบเกอรี่โฮมเมด · อบใหม่ทุกเช้า</div>
+        <h1>ขนมปังนุ่ม<br><i>อบด้วยจังหวะ</i><br>ของแมวขี้เกียจ</h1>
+        <p class="lead">Cat Bread คือเบเกอรี่เล็กๆ ที่เชื่อว่าขนมปังที่ดีต้องใช้เวลา เหมือนแมวที่ไม่เคยรีบร้อน ทุกชิ้นนวดมือ พักแป้งข้ามคืน แล้วอบให้หอมกรุ่นทุกเช้า</p>
+        <div class="hero-ctas">
+          <button class="pill-btn plum" data-nav="products">ดูเมนูขนมปัง</button>
+          <button class="pill-btn outline" data-nav="auth">สมัครสมาชิก</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg style="color:var(--plum-dark)"><use href="#i-cat-loaf"/></svg>
+        <div class="stamp">${use('i-paw')}</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>${'ขนมปังโลฟ &nbsp;·&nbsp; คัตบันหน้าแมว &nbsp;·&nbsp; ครัวซองต์เนยแท้ &nbsp;·&nbsp; คุกกี้รอยเท้าแมว &nbsp;·&nbsp; '.repeat(2)}</span>
+    </div>
+  </div>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">เมนูแนะนำ</div>
+        <h2>ขายดีประจำสัปดาห์</h2>
+      </div>
+      <button class="pill-btn outline" data-nav="products">ดูทั้งหมด</button>
+    </div>
+    <div class="grid">${featured.map(productCard).join('')}</div>
+  </section>
+
+  <section class="section wrap about">
+    <div class="hero-art" style="aspect-ratio:1/1.05;">
+      <svg style="color:var(--crust)"><use href="#i-paw"/></svg>
+    </div>
+    <div>
+      <div class="eyebrow">เรื่องของเรา</div>
+      <h2 style="font-size:30px;margin:10px 0 18px;">ทำไมต้อง <i style="font-style:italic;color:var(--plum)">Cat Bread</i></h2>
+      <p style="color:var(--ink-soft);line-height:1.85;font-size:15.5px;">เริ่มจากแมวจรตัวหนึ่งที่มานอนหน้าเตาอบทุกเช้า จนกลายเป็นสัญลักษณ์ของร้าน เราเชื่อว่าเบเกอรี่ที่ดีไม่ต้องรีบ ทุกชิ้นผ่านการพักแป้งอย่างน้อย 12 ชั่วโมง ใช้เนยแท้และวัตถุดิบที่คัดสรร ไม่ใส่สารกันบูด</p>
+      <div class="divider-row"><span class="line"></span>${use('i-paw','paw')}<span class="line"></span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+        <div><div class="serif" style="font-size:26px;color:var(--plum-dark)">100%</div><div style="font-size:12.5px;color:var(--ink-soft)">เนยแท้ ไม่ใช้เนยเทียม</div></div>
+        <div><div class="serif" style="font-size:26px;color:var(--plum-dark)">12 ชม.</div><div style="font-size:12.5px;color:var(--ink-soft)">พักแป้งเย็นข้ามคืน</div></div>
+        <div><div class="serif" style="font-size:26px;color:var(--plum-dark)">0</div><div style="font-size:12.5px;color:var(--ink-soft)">สารกันบูด</div></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function productCard(p){
+  return `
+  <div class="card">
+    <div class="card-art">
+      <span class="card-tag">${CATEGORIES.find(c=>c.id===p.cat).label}</span>
+      <svg style="color:var(--crust)"><use href="#${p.icon}"/></svg>
+    </div>
+    <div class="card-body">
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.desc)}</p>
+      <div class="card-foot">
+        <span class="price">${money(p.price)}</span>
+        <button class="add-btn" data-add="${p.id}" aria-label="เพิ่มลงตะกร้า">+</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewProducts(){
+  const list = S.category==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===S.category);
+  return `
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">เมนูทั้งหมด</div>
+        <h2>ตู้ขนมปัง Cat Bread</h2>
+      </div>
+    </div>
+    <div class="chips">
+      ${CATEGORIES.map(c=>`<button class="chip ${S.category===c.id?'active':''}" data-cat="${c.id}">${c.label}</button>`).join('')}
+    </div>
+    <div class="grid">${list.map(productCard).join('')}</div>
+  </section>`;
+}
+
+function viewAuth(){
+  if(S.session){
+    return `<div class="wrap section" style="text-align:center;"><p>คุณเข้าสู่ระบบแล้วในชื่อ <b>${esc(S.session.name)}</b></p><button class="pill-btn plum" data-nav="account" style="margin-top:14px;">ไปที่บัญชีของฉัน</button></div>`;
+  }
+  const isLogin = S.authMode==='login';
+  return `
+  <div class="wrap">
+    <div class="auth-shell">
+      <div class="auth-tabs">
+        <button data-auth-mode="login" class="${isLogin?'active':''}">เข้าสู่ระบบ</button>
+        <button data-auth-mode="register" class="${!isLogin?'active':''}">สมัครสมาชิก</button>
+      </div>
+      <h2 style="font-size:23px;margin-bottom:6px;">${isLogin?'ยินดีต้อนรับกลับมา':'สมัครสมาชิก Cat Bread'}</h2>
+      <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:22px;">${isLogin?'เข้าสู่ระบบเพื่อสั่งซื้อและดูประวัติการสั่งซื้อของคุณ':'สมัครสมาชิกเพื่อรับสิทธิพิเศษและติดตามคำสั่งซื้อ'}</p>
+      ${S.authError?`<div class="form-error">${esc(S.authError)}</div>`:''}
+      <form id="auth-form">
+        ${!isLogin?`<div class="field"><label>ชื่อ-นามสกุล</label><input name="name" type="text" placeholder="เช่น มินตรา ใจดี" required></div>`:''}
+        <div class="field"><label>ชื่อผู้ใช้</label><input name="username" type="text" placeholder="เช่น minta_cat" required></div>
+        ${!isLogin?`<div class="field"><label>เบอร์โทรศัพท์</label><input name="phone" type="tel" placeholder="08x-xxx-xxxx"></div>`:''}
+        <div class="field"><label>รหัสผ่าน</label><input name="password" type="password" placeholder="อย่างน้อย 4 ตัวอักษร" required></div>
+        <button class="pill-btn plum full-btn" type="submit">${isLogin?'เข้าสู่ระบบ':'สร้างบัญชีสมาชิก'}</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+function viewAccount(){
+  if(!S.session){
+    return `<div class="wrap section" style="text-align:center;">
+      <p style="color:var(--ink-soft)">กรุณาเข้าสู่ระบบเพื่อดูบัญชีของคุณ</p>
+      <button class="pill-btn plum" data-nav="auth" style="margin-top:14px;">เข้าสู่ระบบ / สมัครสมาชิก</button>
+    </div>`;
+  }
+  const u = S.users[S.session.username];
+  const myOrders = S.orders.filter(o=>o.username===S.session.username);
+  return `
+  <section class="section wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">บัญชีของฉัน</div><h2>สวัสดี ${esc(u.name)}</h2></div>
+      <button class="pill-btn outline" data-logout>ออกจากระบบ</button>
+    </div>
+    <div class="account-grid">
+      <div class="summary-box" style="position:static;">
+        <h3 style="font-size:15px;margin-bottom:14px;">ข้อมูลสมาชิก</h3>
+        <p style="font-size:13.5px;color:var(--ink-soft);margin:6px 0;">ชื่อผู้ใช้: <b style="color:var(--ink)">${esc(S.session.username)}</b></p>
+        <p style="font-size:13.5px;color:var(--ink-soft);margin:6px 0;">เบอร์โทร: <b style="color:var(--ink)">${esc(u.phone)||'-'}</b></p>
+        <p style="font-size:13.5px;color:var(--ink-soft);margin:6px 0;">ที่อยู่ล่าสุด: <b style="color:var(--ink)">${esc(u.address)||'ยังไม่มีข้อมูล'}</b></p>
+      </div>
+      <div>
+        <h3 style="font-size:15px;margin-bottom:14px;">ประวัติการสั่งซื้อ (${myOrders.length})</h3>
+        ${myOrders.length===0? `<p style="color:var(--ink-soft);font-size:14px;">ยังไม่มีคำสั่งซื้อ — <a data-nav="products" style="color:var(--plum);font-weight:700;">เริ่มเลือกซื้อ</a></p>` :
+          myOrders.map(o=>`
+          <div class="order-card">
+            <div class="oh"><span>คำสั่งซื้อ #${o.id} · ${fmtDate(o.date)}</span><span class="status-pill">${o.status}</span></div>
+            <div style="font-size:13.5px;color:var(--ink-soft);">${o.items.map(i=>`${esc(i.name)} ×${i.qty}`).join(', ')}</div>
+            <div style="margin-top:8px;font-family:'Fraunces',serif;font-weight:600;">${money(o.total)}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewCheckout(){
+  if(S.checkoutStep==='done' && S.lastOrder){
+    const o = S.lastOrder;
+    return `
+    <div class="wrap">
+      <div class="confirm-box">
+        <div class="confirm-mark">${use('i-check')}</div>
+        <div class="eyebrow">สั่งซื้อสำเร็จ</div>
+        <h2 style="font-size:24px;margin:8px 0;">ขอบคุณที่อุดหนุน Cat Bread!</h2>
+        <div class="order-id">คำสั่งซื้อ #${o.id}</div>
+        <p style="color:var(--ink-soft);font-size:14px;line-height:1.8;">เราได้รับคำสั่งซื้อของคุณแล้ว กำลังเตรียม ${o.items.length} รายการ<br>จัดส่งแบบ ${esc(o.deliveryLabel)} · ยอดรวม ${money(o.total)}</p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:26px;">
+          <button class="pill-btn plum" data-nav="products">เลือกซื้อต่อ</button>
+          <button class="pill-btn outline" data-nav="account">ดูคำสั่งซื้อของฉัน</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if(S.checkoutStep==='shipping'){
+    const items = cartItems();
+    const subtotal = cartSubtotal();
+    const d = DELIVERY.find(x=>x.id===S.shipping.delivery);
+    const total = subtotal + d.price;
+    return `
+    <section class="section wrap">
+      <div class="steps">
+        <span>ตะกร้าสินค้า</span><span class="sep"></span>
+        <span class="on">การจัดส่ง</span><span class="sep"></span>
+        <span>ยืนยันคำสั่งซื้อ</span>
+      </div>
+      <div class="layout-2col">
+        <div>
+          <h2 style="font-size:24px;margin-bottom:18px;">ข้อมูลการจัดส่ง</h2>
+          ${S.authError?`<div class="form-error">${esc(S.authError)}</div>`:''}
+          <form id="shipping-form">
+            <div class="field"><label>ชื่อผู้รับ</label><input name="name" type="text" value="${esc(S.shipping.name)}" required></div>
+            <div class="field"><label>เบอร์โทรศัพท์</label><input name="phone" type="tel" value="${esc(S.shipping.phone)}" required></div>
+            <div class="field"><label>ที่อยู่จัดส่ง</label><textarea name="address" rows="3" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์">${esc(S.shipping.address)}</textarea></div>
+            <label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">วิธีจัดส่ง</label>
+            ${DELIVERY.map(opt=>`
+              <label class="radio-card ${S.shipping.delivery===opt.id?'selected':''}" data-delivery-opt="${opt.id}">
+                <input type="radio" name="delivery" value="${opt.id}" ${S.shipping.delivery===opt.id?'checked':''}>
+                <div><div class="rt">${opt.name}</div><div class="rs">${opt.desc}</div></div>
+                <div class="rp">${opt.price===0?'ฟรี':money(opt.price)}</div>
+              </label>`).join('')}
+            <button class="pill-btn plum full-btn" type="submit" style="margin-top:10px;">ยืนยันสั่งซื้อ</button>
+          </form>
+        </div>
+        <div class="summary-box">
+          <h3 style="font-size:15px;margin-bottom:14px;">สรุปคำสั่งซื้อ</h3>
+          ${items.map(i=>`<div class="summary-row"><span>${esc(i.product.name)} ×${i.qty}</span><span>${money(i.product.price*i.qty)}</span></div>`).join('')}
+          <div class="summary-row"><span>ค่าจัดส่ง</span><span>${d.price===0?'ฟรี':money(d.price)}</span></div>
+          <div class="summary-row total"><span>ยอดรวมทั้งสิ้น</span><span>${money(total)}</span></div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // cart step (default)
+  const items = cartItems();
+  if(items.length===0){
+    return `<div class="wrap"><div class="empty-state">${use('i-empty-bag')}<h3 style="font-size:19px;margin-bottom:8px;">ตะกร้าของคุณยังว่างอยู่</h3><p style="margin-bottom:20px;">เลือกขนมปังที่ชอบแล้วเริ่มสั่งซื้อกันเลย</p><button class="pill-btn plum" data-nav="products">ไปเลือกซื้อขนมปัง</button></div></div>`;
+  }
+  const subtotal = cartSubtotal();
+  return `
+  <section class="section wrap">
+    <div class="steps">
+      <span class="on">ตะกร้าสินค้า</span><span class="sep"></span>
+      <span>การจัดส่ง</span><span class="sep"></span>
+      <span>ยืนยันคำสั่งซื้อ</span>
+    </div>
+    <div class="layout-2col">
+      <div>
+        <h2 style="font-size:24px;margin-bottom:6px;">ตะกร้าของคุณ</h2>
+        <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:10px;">${items.length} รายการ</p>
+        ${items.map(i=>`
+          <div class="cart-line">
+            <div class="cart-thumb"><svg style="color:var(--crust)"><use href="#${i.product.icon}"/></svg></div>
+            <div class="cart-info">
+              <h4>${esc(i.product.name)}</h4>
+              <span>${money(i.product.price)} / ชิ้น</span>
+            </div>
+            <div class="qty-ctrl">
+              <button data-qty="${i.id}" data-delta="-1">−</button>
+              <span>${i.qty}</span>
+              <button data-qty="${i.id}" data-delta="1">+</button>
+            </div>
+            <div class="cart-price">${money(i.product.price*i.qty)}</div>
+            <button class="remove-x" data-remove="${i.id}" aria-label="ลบ">✕</button>
+          </div>`).join('')}
+      </div>
+      <div class="summary-box">
+        <h3 style="font-size:15px;margin-bottom:14px;">สรุปการสั่งซื้อ</h3>
+        <div class="summary-row"><span>ยอดรวมสินค้า</span><span>${money(subtotal)}</span></div>
+        <div class="summary-row"><span>ค่าจัดส่ง</span><span>คำนวณในขั้นถัดไป</span></div>
+        <div class="summary-row total"><span>ยอดรวมย่อย</span><span>${money(subtotal)}</span></div>
+        <button class="pill-btn plum full-btn" data-checkout-next style="margin-top:16px;">ดำเนินการจัดส่ง</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ===================== EVENTS ===================== */
+function bindEvents(){
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    el.addEventListener('click', e=>{ e.preventDefault(); go(el.getAttribute('data-nav')); });
+  });
+  const toggle = document.querySelector('[data-toggle-nav]');
+  if(toggle) toggle.addEventListener('click', ()=>{ S.navOpen=!S.navOpen; render(); });
+
+  document.querySelectorAll('[data-add]').forEach(el=>{
+    el.addEventListener('click', ()=> addToCart(el.getAttribute('data-add')));
+  });
+  document.querySelectorAll('[data-cat]').forEach(el=>{
+    el.addEventListener('click', ()=>{ S.category = el.getAttribute('data-cat'); render(); });
+  });
+  document.querySelectorAll('[data-qty]').forEach(el=>{
+    el.addEventListener('click', ()=> changeQty(el.getAttribute('data-qty'), parseInt(el.getAttribute('data-delta'))));
+  });
+  document.querySelectorAll('[data-remove]').forEach(el=>{
+    el.addEventListener('click', ()=> removeLine(el.getAttribute('data-remove')));
+  });
+  const nextBtn = document.querySelector('[data-checkout-next]');
+  if(nextBtn) nextBtn.addEventListener('click', goCheckout);
+
+  document.querySelectorAll('[data-auth-mode]').forEach(el=>{
+    el.addEventListener('click', ()=>{ S.authMode = el.getAttribute('data-auth-mode'); S.authError=''; render(); });
+  });
+  const authForm = document.getElementById('auth-form');
+  if(authForm) authForm.addEventListener('submit', handleAuthSubmit);
+
+  const logoutBtn = document.querySelector('[data-logout]');
+  if(logoutBtn) logoutBtn.addEventListener('click', logout);
+
+  document.querySelectorAll('[data-delivery-opt]').forEach(el=>{
+    el.addEventListener('click', ()=>{ S.shipping.delivery = el.getAttribute('data-delivery-opt'); render(); });
+  });
+  const shipForm = document.getElementById('shipping-form');
+  if(shipForm) shipForm.addEventListener('submit', placeOrder);
+}
+
+loadAll();
+</script>
+</body>
+</html>
